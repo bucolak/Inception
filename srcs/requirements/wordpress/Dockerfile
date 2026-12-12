@@ -41,14 +41,21 @@ RUN apt-get update && apt-get install -y \
 RUN curl -fsSL -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
     && chmod +x /usr/local/bin/wp
 
-COPY conf/www-data.conf /etc/php/8.2/fpm/pool.d/www-data.conf
+# Bu bizim confg dosyamızı servisin default config dosyasının yerine koyar.
+COPY conf/www.conf /etc/php/8.2/fpm/pool.d/www.conf
 
+# PHP_FPM PID'yi yazacağı klasör. Bu olmazsa PHP-FM çalışamaz.
 RUN mkdir -p /run/php
 
+# Burda entrypoint.sh dosyamızı containerın içine kopyalıyoruz. Bu yol şart değil, bizim tercihimiz. /usr/local/bin sonradan eklenen programların klasik yeri. Başka bir yol da seçebilirdin, yeter ki ENTRYPOINT satırında aynı yolu yaz.
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 
+# NTRYPOINT ["/usr/local/bin/entrypoint.sh"] dosyayı doğrudan program olarak çalıştırıyor. 
+# Linux bir dosyayı program gibi çalıştırmak için onda çalıştırma izni (x) arıyor. İzin yoksa container açılırken "permission denied" verir.
+# (ENTRYPOINT ["sh", "dosya"] şeklinde yazsaydık gerekmezdi, çünkü o zaman dosyayı sh okurdu.)
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 9000
 
+# entrypoint.sh dosyamızın yolunu veriyoruz, docker containerı ayağa kaldırırken bunu çalıştırıcak.
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
