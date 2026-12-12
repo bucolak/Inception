@@ -41,15 +41,12 @@ RUN apt-get update && apt-get install -y \
 RUN curl -fsSL -o /usr/local/bin/wp https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
     && chmod +x /usr/local/bin/wp
 
+COPY conf/www-data.conf /etc/php/8.2/fpm/pool.d/www-data.conf
 
-# www.conf: PHP-FPM’in ayar dosyası. Varsayılan ayarda PHP-FPM bir Unix socket (/run/php/php8.2-fpm.sock) üzerinden dinliyor.
-# Bu satır o ayarı listen = 9000 ile değiştiriyor, yani TCP 9000 portunda dinle.
-# Neden? MariaDB’den hatırla: Unix socket sadece aynı container içinden kullanılabilir. NGINX ise başka bir container’da, ona network üzerinden, yani TCP ile ulaşması gerekiyor. MariaDB’deki bind-address değişikliğinin aynısı.
-# sed -i 's|eski|yeni|': dosyada “eski” metni bul ve “yeni” ile değiştir. -i değişikliği dosyanın üzerine yazar. Ayırıcı olarak / yerine | kullandık, çünkü metnin içinde zaten / karakterleri var.
-RUN sed -i 's|listen = /run/php/php8.2-fpm.sock|listen = 9000|' /etc/php/8.2/fpm/pool.d/www.conf \
-    && mkdir -p /run/php
+RUN mkdir -p /run/php
 
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
 EXPOSE 9000
