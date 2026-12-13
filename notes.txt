@@ -1,0 +1,10 @@
+Program	                            Sorun	                            Çözüm
+MariaDB (mariadbd)	Root olarak çalışmayı reddediyor	--user=mysql → mysql kullanıcısıyla çalıştırıyoruz
+WP-CLI (wp)	Root olarak çalıştırılınca uyarı verip duruyor	--allow-root → "biliyorum, devam et"
+
+Komutlar:
+- "docker ps" ->	Çalışan container'ları listeler. Üçü de Up olmalı.
+- 
+- "grep -rn "links|network: host|tail -f" srcs/" ->	Yasaklı kelimeleri arar. Çıktı boş gelmeli.
+  - grep = metin ara. -r = alt klasörlerde de ara, -n = satır numarasını göster.srcs/ = nerede aranacağı.
+- 
