@@ -9,6 +9,9 @@ services:
         networks:
             - inception
         restart: unless-stopped
+        secrets:
+            - db_password
+            - db_root_password
 
     wordpress:
         build: ./requirements/wordpress
@@ -22,6 +25,9 @@ services:
         networks:
             - inception
         restart: unless-stopped
+        secrets:
+            - db_password
+            - credentials
 
     nginx:
         build: ./requirements/nginx
@@ -54,3 +60,11 @@ volumes:
 networks:
     inception:
         driver: bridge
+
+secrets:
+    db_password:
+        file: ../secrets/db_password.txt
+    db_root_password:
+        file: ../secrets/db_root_password.txt
+    credentials:
+        file: ../secrets/credentials.txt

@@ -9,7 +9,7 @@ RUN apt-get update && apt-get install -y mariadb-server \
     && rm -rf /var/lib/apt/lists/* && mkdir -p /run/mysqld \
     && chown mysql:mysql /run/mysqld
 
-COPY entrypoint.sh /usr/local/bin/entrypoint.sh    
+COPY tools/entrypoint.sh /usr/local/bin/entrypoint.sh    
 
 # Ana dosya mariadb.cnf bu klasörü !includedir ile okuyor. Adı 70 ile başladığı için 50-server.cnf'ten sonra okunuyor ve onun bind-address = 127.0.0.1 ayarını 0.0.0.0 ile eziyor. Böylece WordPress başka bir container'dan bağlanabiliyor.
 COPY conf/70-mariadb-config.cnf /etc/mysql/mariadb.conf.d/70-mariadb-config.cnf

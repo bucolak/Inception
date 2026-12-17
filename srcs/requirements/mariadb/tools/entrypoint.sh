@@ -1,6 +1,9 @@
 #!/bin/sh
 set -e
 
+MYSQL_PASSWORD=$(cat /run/secrets/db_password)
+MYSQL_ROOT_PASSWORD=$(cat /run/secrets/db_root_password)
+
 # 1) Sistem tabloları yoksa hazırla
 # [ ! -d klasör ]" -> Bu klasör yoksa" (-d = klasör var mı). WordPress script'indeki -f dosya içindi, bu klasör için.
 # /var/lib/mysql/mysql -> MariaDB'nin kendi sistem veritabanı: kullanıcı hesapları, yetkiler gibi bilgiler burada. Bizim wordpress veritabanımızla ilgisi yok. Bu klasör yoksa volume boş demek.

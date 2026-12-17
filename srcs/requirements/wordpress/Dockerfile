@@ -52,7 +52,7 @@ COPY conf/www.conf /etc/php/8.2/fpm/pool.d/www.conf
 RUN mkdir -p /run/php
 
 # Burda entrypoint.sh dosyamızı containerın içine kopyalıyoruz. Bu yol şart değil, bizim tercihimiz. /usr/local/bin sonradan eklenen programların klasik yeri. Başka bir yol da seçebilirdin, yeter ki ENTRYPOINT satırında aynı yolu yaz.
-COPY entrypoint.sh /usr/local/bin/entrypoint.sh
+COPY tools/entrypoint.sh /usr/local/bin/entrypoint.sh
 
 # ENTRYPOINT ["/usr/local/bin/entrypoint.sh"] dosyayı doğrudan program olarak çalıştırıyor. 
 # Linux bir dosyayı program gibi çalıştırmak için onda çalıştırma izni (x) arıyor. İzin yoksa container açılırken "permission denied" verir.

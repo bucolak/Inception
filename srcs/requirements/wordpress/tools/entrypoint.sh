@@ -4,6 +4,9 @@
 # "Herhangi bir komut hata verirse script'i orada durdur." Bir adım başarısız olursa script devam edip yarım bir kurulum bırakmasın diye.
 set -e
 
+MYSQL_PASSWORD=$(cat /run/secrets/db_password)
+. /run/secrets/credentials
+
 # depends_on sadece MariaDB container'ının başlamasını bekliyor, hazır olmasını beklemiyor. Bu blok MariaDB gerçekten cevap verene kadar bekliyor.
 # until ...; do ... done	"... başarılı olana kadar döngüyü tekrarla"
 # >/dev/null 2>&1	Komutun çıktısını ve hata mesajlarını çöpe at, ekrana basma. /dev/null = Linux'un çöp kutusu, 2>&1 = hataları da aynı yere gönder.
