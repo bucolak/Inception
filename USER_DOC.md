@@ -32,13 +32,15 @@ There are two WordPress accounts:
 
 ## Credentials
 
-All usernames and passwords are in `srcs/.env`. This file is not in the Git repository, so it has to be created on each machine (see `DEV_DOC.md`).
+The passwords are stored as Docker secrets in the `secrets/` folder at the root of the repository. The other settings (domain, usernames, emails) are in `srcs/.env`. Neither is in the Git repository, so they have to be created on each machine (see `DEV_DOC.md`).
 
-- `WP_ADMIN_USER` / `WP_ADMIN_PASSWORD`: administrator login for `/wp-admin`
-- `WP_USER` / `WP_USER_PASSWORD`: author login
-- `MYSQL_ROOT_PASSWORD`: MariaDB root password, only needed for maintenance
+- Administrator login for `/wp-admin`: username `WP_ADMIN_USER` in `srcs/.env`, password `WP_ADMIN_PASSWORD` in `secrets/credentials.txt`
+- Author login: username `WP_USER` in `srcs/.env`, password `WP_USER_PASSWORD` in `secrets/credentials.txt`
+- MariaDB root password, only needed for maintenance: `secrets/db_root_password.txt`
 
-The accounts are created only on the first start. Changing a password in `.env` later does not update an existing site. To change a WordPress password, use the admin panel (Users > Profile), or reset everything with `make fclean` and `make`.
+Inside the containers the passwords are files in `/run/secrets/`, not environment variables, so they don't show up in `docker inspect` or `env`.
+
+The accounts are created only on the first start. Changing a password in `secrets/` later does not update an existing site. To change a WordPress password, use the admin panel (Users > Profile), or reset everything with `make fclean` and `make`.
 
 ## Checking that everything works
 
@@ -70,7 +72,7 @@ Check the database and the two WordPress users:
 docker exec -it mariadb mariadb -u root -p
 ```
 
-Enter `MYSQL_ROOT_PASSWORD`, then:
+Enter the password from `secrets/db_root_password.txt`, then:
 
 ```sql
 SELECT user_login FROM wordpress.wp_users;
